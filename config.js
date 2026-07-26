@@ -1,6 +1,6 @@
 window.PMB_CONFIG = {
   // Google Apps Script Web App URL setelah deploy.
-  sheetsWebAppUrl: "https://script.google.com/macros/s/AKfycbx_l3gYLjBPmKOYbcsRTO7FIE-PV2ZXOUhpbh0QfknBnz9slh74hVjwfFmtdHmOegxPIA/exec",
+  sheetsWebAppUrl: "https://script.google.com/macros/s/AKfycbw0z9p3eO6Wdz4E5RQwF6YnZoIgAwKwZymlXjsxJ5wfxsopAoRa5gd76qsCkqZ8zLE2Gw/exec",
 
   // Ubah password HANYA di file ini agar password lama tidak ikut aktif dari file lain.
   // Setelah mengganti adminPassword, samakan juga Script Property ADMIN_PASSWORD di Apps Script.
