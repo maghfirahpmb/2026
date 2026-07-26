@@ -1,0 +1,28 @@
+PERBAIKAN SINKRONISASI GOOGLE SHEETS DAN DASHBOARD ADMIN
+Versi: 2026-07-26.2
+
+PENYEBAB UTAMA
+- Request POST menggunakan mode no-cors.
+- Respons POST bersifat opaque dan sebelumnya selalu dianggap berhasil.
+- Antrean lokal langsung dihapus walaupun Apps Script menolak atau gagal menyimpan data.
+- Dashboard admin hanya melakukan sinkronisasi otomatis satu kali.
+
+PERBAIKAN
+- Hasil POST diverifikasi kembali melalui endpoint GET resultStatus.
+- Antrean lokal hanya dihapus setelah ID hasil ditemukan di Google Sheets.
+- Jika belum terkonfirmasi, peserta melihat status "Menunggu Sinkronisasi".
+- Dashboard admin memperbarui data otomatis setiap 15 detik.
+- Versi app.js pada index.html diganti agar cache browser diperbarui.
+
+WAJIB SETELAH UPLOAD KE GITHUB
+1. Tempel ulang google-apps-script.gs ke proyek Apps Script spreadsheet tujuan.
+2. Deploy > Manage deployments > Edit > New version > Deploy.
+3. Execute as: Me.
+4. Who has access: Anyone.
+5. Pastikan URL /exec sama dengan sheetsWebAppUrl di config.js.
+6. Uji [URL_EXEC]?action=ping.
+7. Hard refresh halaman GitHub Pages dengan Ctrl+F5.
+
+CATATAN
+Endpoint Google Apps Script aktif tidak dapat diuji dari lingkungan revisi ini.
+Pengujian akhir tetap harus dilakukan pada deployment milik Anda.

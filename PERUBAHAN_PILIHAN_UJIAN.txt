@@ -1,0 +1,41 @@
+RINGKASAN PERUBAHAN SISTEM UJIAN
+Tanggal: 23 Juli 2026
+
+Sistem lama:
+- Pilihan 1: Bahasa Arab + Matematika
+- Pilihan 2: Bahasa Inggris + Matematika
+
+Sistem baru:
+- Peserta langsung memilih Bahasa Inggris, Bahasa Arab, atau Matematika.
+- Peserta boleh mengerjakan satu, dua, atau seluruh mata ujian.
+- Urutan pengerjaan bebas.
+- Setiap mata ujian hanya dapat disubmit satu kali.
+- Admin tetap dapat mereset satu mata pelajaran tanpa menghapus hasil lainnya.
+- Data dan nilai dari Paket 1/Paket 2 tetap kompatibel dan tidak dihapus.
+
+FILE YANG DIUBAH
+1. app.js
+   - Menghapus tampilan Paket 1 dan Paket 2.
+   - Menampilkan tiga mata ujian sekaligus.
+   - Membuka pilihan bebas satu, dua, atau tiga ujian.
+   - Membaca data paket lama sebagai mode pilihan bebas.
+
+2. google-apps-script.gs
+   - Menambahkan mode free_choice.
+   - Memetakan arabic_math dan english_math ke free_choice.
+   - Mengizinkan Bahasa Inggris, Bahasa Arab, dan Matematika.
+   - Menjaga reset per mata pelajaran dan penguncian submit ganda.
+
+3. index.html
+   - Mengubah teks pemilihan paket menjadi pemilihan mata ujian.
+   - Mengganti cache version agar browser mengambil app.js terbaru.
+
+4. README_CARA_PAKAI.txt
+   - Memperbarui panduan instalasi, migrasi, reset, dan pengujian.
+
+LANGKAH WAJIB SETELAH UPLOAD
+1. Upload seluruh file frontend terbaru ke GitHub.
+2. Tempel google-apps-script.gs terbaru ke Apps Script.
+3. Deploy Apps Script sebagai New version.
+4. Buka situs melalui mode incognito atau lakukan hard refresh.
+5. Uji memakai nomor peserta percobaan sebelum ujian resmi.
